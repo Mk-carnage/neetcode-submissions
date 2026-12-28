@@ -1,0 +1,23 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
+        def InverseBinaryTree(node):
+            if not node:
+                return 
+
+            node.right ,node.left = node.left,node.right
+
+            InverseBinaryTree(node.right)
+            InverseBinaryTree(node.left)
+
+        InverseBinaryTree(root)
+
+        return root
+            
+            
